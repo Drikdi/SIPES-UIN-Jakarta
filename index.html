@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPES UIN Jakarta — Sistem Pencatatan Situs & Pemetaan Arsitektur Enterprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark">EA</div>
+          <div>
+            <div class="brand-title">SIPES UIN Jakarta</div>
+            <div class="brand-sub">Portofolio Situs &amp; Arsitektur Enterprise</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Utama">
+        <div class="nav-section-label">Menu Utama</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Dashboard Ringkasan</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="catalog">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Katalog &amp; Pencatatan</span>
+          </span>
+          <span class="nav-badge" id="navTotalCount">0</span>
+        </button>
+
+        <button class="nav-item" data-view="architecture">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>4 Domain EA &amp; Roadmap</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="export">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Ekspor &amp; Cetak Laporan</span>
+          </span>
+        </button>
+
+        <div class="nav-section-label">6 Kategori UIN Jakarta</div>
+        <div id="sidebarCategoryNav"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-card">
+          <div class="student-meta">
+            <div class="student-name" id="sidebarStudentName">Isi Nama Anda</div>
+            <div class="student-nim" id="sidebarStudentNim">NIM · Kelas</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnEditProfile" title="Ubah Identitas Mahasiswa">
+            Edit
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN AREA ===== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="topbarTitle">Dashboard Portofolio Situs</h1>
+            <p class="page-subtitle" id="topbarSubtitle">
+              Inventarisasi &amp; pemetaan Domain Arsitektur Enterprise UIN Syarif Hidayatullah Jakarta
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-icon" id="btnToggleTheme" title="Ganti Mode Terang / Gelap" aria-label="Ganti Tema">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="btn btn-secondary" id="btnQuickPrint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Cetak PDF</span>
+          </button>
+          <button class="btn btn-primary" id="btnAddSite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Catat Situs Baru</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- ======================================================= -->
+        <!-- VIEW 1: DASHBOARD                                       -->
+        <!-- ======================================================= -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="hero-banner">
+            <div>
+              <div class="hero-kicker">Arsitektur Integrasi Enterprise · UIN Jakarta</div>
+              <h2 class="hero-title">Sistem Pencatatan Portofolio Situs &amp; Layanan Digital</h2>
+              <p class="hero-desc">
+                Inventarisasi interaktif 6 kategori sistem di UIN Syarif Hidayatullah Jakarta yang dilengkapi
+                verifikasi status situs, pencatatan mandiri (CRUD), serta pemetaan 4 Domain Arsitektur Enterprise
+                (Bisnis, Data, Aplikasi, Teknologi).
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-hero-gold" id="heroGoCatalog">Buka Katalog Situs</button>
+              <button class="btn btn-hero-outline" id="heroGoEA">Analisis 4 Domain EA</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Distribusi Situs per 6 Kategori UIN Jakarta</h3>
+                  <p class="panel-sub">Klik salah satu kategori untuk langsung menyaring katalog situs</p>
+                </div>
+              </div>
+              <div class="cat-bars" id="categoryBars"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Profil Autentikasi &amp; Kesiapan Integrasi</h3>
+                  <p class="panel-sub">Mengukur tingkat adopsi SSO (Keycloak SSOUIN) vs login terpisah</p>
+                </div>
+              </div>
+              <div class="auth-list" id="authBreakdown"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Ringkasan 6 Kategori Sistem Informasi</h3>
+                <p class="panel-sub">Pengelompokan sesuai instruksi tugas pencatatan situs UIN Syarif Hidayatullah Jakarta</p>
+              </div>
+            </div>
+            <div class="category-cards-grid" id="categorySummaryCards"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 2: CATALOG & CRUD                                  -->
+        <!-- ======================================================= -->
+        <section class="view-section" id="view-catalog">
+          <div class="catalog-toolbar">
+            <div class="toolbar-row">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  type="text"
+                  class="search-input"
+                  id="searchInput"
+                  placeholder="Cari nama sistem, URL, URL lama, fungsi, atau pengguna..."
+                />
+              </div>
+
+              <select class="filter-select" id="filterStatus" aria-label="Filter Status">
+                <option value="all">Semua Status</option>
+                <option value="aktif">Terverifikasi Aktif</option>
+                <option value="internal">Internal / Tidak Publik</option>
+                <option value="legacy">Legacy / Perlu Migrasi</option>
+              </select>
+
+              <select class="filter-select" id="filterAuth" aria-label="Filter Autentikasi">
+                <option value="all">Semua Autentikasi</option>
+                <option value="sso">SSO UIN (Keycloak)</option>
+                <option value="terpisah">Login Terpisah</option>
+                <option value="eksternal">Eksternal (Kemenag/Nasional)</option>
+                <option value="publik">Portal Publik</option>
+              </select>
+
+              <select class="filter-select" id="filterSource" aria-label="Filter Sumber">
+                <option value="all">Semua Sumber Data</option>
+                <option value="docx-verified">Data Docx (Diverifikasi)</option>
+                <option value="new-verified">Temuan Verifikasi Baru</option>
+                <option value="manual">Input Manual Pengguna</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="Mode Tampilan">
+                <button id="btnViewGrid" class="active" type="button">Kartu</button>
+                <button id="btnViewTable" type="button">Tabel</button>
+              </div>
+            </div>
+
+            <div class="category-pills" id="categoryPills"></div>
+          </div>
+
+          <div class="results-meta">
+            <span id="resultsCountText">Menampilkan 0 situs</span>
+            <button class="btn btn-ghost btn-sm" id="btnClearFilters">Reset Filter</button>
+          </div>
+
+          <div id="catalogContainer"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 3: 4 DOMAIN ARSITEKTUR ENTERPRISE                  -->
+        <!-- ======================================================= -->
+        <section class="view-section" id="view-architecture">
+          <div class="ea-intro">
+            <div>
+              <h3 class="panel-title">Sintesis 4 Domain Arsitektur Enterprise — Studi Kasus UIN Jakarta</h3>
+              <p class="panel-sub">
+                Disusun mengacu pada materi kuliah
+                <a href="https://andrewfiade.blogspot.com/2026/11/domain-arsitektur-enterprise.html" target="_blank" rel="noopener noreferrer">
+                  Domain Arsitektur Enterprise · Skenario Kampus
+                </a>
+                (TOGAF ADM Fase B–D).
+              </p>
+              <div class="ea-chain">
+                <span class="chain-step">1. Arsitektur Bisnis</span>
+                <span class="chain-arrow">→</span>
+                <span class="chain-step">2. Arsitektur Data</span>
+                <span class="chain-arrow">→</span>
+                <span class="chain-step">3. Arsitektur Aplikasi</span>
+                <span class="chain-arrow">→</span>
+                <span class="chain-step">4. Arsitektur Teknologi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Architecture Diagram -->
+          <div class="arch-diagram-box">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Peta Interaksi Ekosistem Aplikasi &amp; Celah Integrasi (As-Is vs Target)</h3>
+                <p class="panel-sub">
+                  Visualisasi posisi Keycloak SSO (<code>sso.uinjkt.ac.id</code>), E-Semesta, AIS, dan titik fragmentasi pada 6 kategori sistem
+                </p>
+              </div>
+            </div>
+            <div id="archSvgContainer"></div>
+          </div>
+
+          <div class="ea-tabs" id="eaTabs">
+            <button class="ea-tab-btn active" data-domain="bisnis">1. Arsitektur Bisnis</button>
+            <button class="ea-tab-btn" data-domain="data">2. Arsitektur Data (SoR &amp; Gap)</button>
+            <button class="ea-tab-btn" data-domain="aplikasi">3. Arsitektur Aplikasi</button>
+            <button class="ea-tab-btn" data-domain="teknologi">4. Arsitektur Teknologi</button>
+            <button class="ea-tab-btn" data-domain="roadmap">5. Roadmap Transisi 3 Fase</button>
+          </div>
+
+          <div id="eaDomainContent"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 4: EXPORT & REPORT CENTER                          -->
+        <!-- ======================================================= -->
+        <section class="view-section" id="view-export">
+          <div class="panel" style="margin-bottom: 18px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Identitas Pemilik Tugas (Tampil di Laporan Cetak &amp; Ekspor)</h3>
+                <p class="panel-sub">Sesuai aturan tugas: diskusi boleh berkelompok, namun jawaban &amp; pencatatan tetap masing-masing.</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="expStudentName">Nama Lengkap Mahasiswa</label>
+                <input type="text" class="form-input" id="expStudentName" placeholder="Contoh: Alfan ..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expStudentNim">NIM</label>
+                <input type="text" class="form-input" id="expStudentNim" placeholder="Contoh: 12409..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expStudentClass">Kelas / Program Studi</label>
+                <input type="text" class="form-input" id="expStudentClass" placeholder="Contoh: Sistem Informasi / Teknik Informatika" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expCourse">Mata Kuliah</label>
+                <input type="text" class="form-input" id="expCourse" value="Arsitektur Integrasi Enterprise" />
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+              <button class="btn btn-primary" id="btnSaveExportProfile">Simpan Identitas</button>
+            </div>
+          </div>
+
+          <div class="export-grid">
+            <div class="export-card">
+              <h3>Cetak / Simpan Laporan PDF</h3>
+              <p>
+                Menghasilkan laporan akademik siap kumpul berisi kop identitas, 6 tabel kategori situs lengkap,
+                tabel System of Record, dan Roadmap Transisi 3 Fase.
+              </p>
+              <button class="btn btn-primary" id="btnExportPrint">Cetak / Simpan PDF</button>
+            </div>
+
+            <div class="export-card">
+              <h3>Ekspor CSV (Excel / Sheets)</h3>
+              <p>
+                Unduh seluruh catatan portofolio situs dalam format <code>.csv</code> lengkap dengan kolom
+                kategori, URL, status verifikasi, autentikasi, dan pemetaan 4 Domain EA.
+              </p>
+              <button class="btn btn-secondary" id="btnExportCsv">Unduh File .CSV</button>
+            </div>
+
+            <div class="export-card">
+              <h3>Ekspor Markdown (.md)</h3>
+              <p>
+                Unduh ringkasan terstruktur dalam format Markdown yang mudah disalin ke Word, Google Docs,
+                Notion, atau repositori GitHub.
+              </p>
+              <button class="btn btn-secondary" id="btnExportMd">Unduh File .MD</button>
+            </div>
+
+            <div class="export-card">
+              <h3>Backup &amp; Impor JSON</h3>
+              <p>
+                Simpan cadangan dataset Anda sebagai <code>.json</code> atau impor hasil diskusi kelompok untuk
+                dikembangkan menjadi catatan pribadi Anda.
+              </p>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" id="btnExportJson">Ekspor JSON</button>
+                <label class="btn btn-secondary" style="cursor: pointer;">
+                  Impor JSON
+                  <input type="file" id="inputImportJson" accept=".json" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Manajemen Data Lokal</h3>
+                <p class="panel-sub">
+                  Seluruh penambahan, pengeditan, dan penghapusan situs tersimpan otomatis di <code>localStorage</code> browser Anda.
+                </p>
+              </div>
+              <button class="btn btn-danger btn-sm" id="btnResetData">Reset ke Dataset Awal (41 Situs)</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: TAMBAH / EDIT SITUS ===== -->
+  <div class="modal-backdrop" id="siteFormModal" role="dialog" aria-modal="true" aria-labelledby="siteFormTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="siteFormTitle">Catat Situs Baru</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="siteFormModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="siteForm">
+        <div class="modal-body">
+          <input type="hidden" id="fieldId" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="fieldName">Nama Sistem / Layanan *</label>
+              <input type="text" class="form-input" id="fieldName" required placeholder="Contoh: Portal Akademik / e-Layanan" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldCategory">Kategori Sistem *</label>
+              <select class="form-select" id="fieldCategory" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldStatus">Status Verifikasi *</label>
+              <select class="form-select" id="fieldStatus" required>
+                <option value="aktif">Terverifikasi Aktif</option>
+                <option value="internal">Internal / Tidak Publik</option>
+                <option value="legacy">Legacy / Perlu Migrasi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldUrl">Alamat Situs (URL) *</label>
+              <input type="url" class="form-input" id="fieldUrl" required placeholder="https://contoh.uinjkt.ac.id" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldLegacyUrl">URL Lama / Alternatif (Opsional)</label>
+              <input type="text" class="form-input" id="fieldLegacyUrl" placeholder="Contoh: lama.uinjkt.ac.id" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldAuth">Mekanisme Autentikasi *</label>
+              <select class="form-select" id="fieldAuth" required>
+                <option value="sso">SSO UIN (Keycloak)</option>
+                <option value="terpisah">Login Terpisah</option>
+                <option value="eksternal">Eksternal (Kemenag / Nasional)</option>
+                <option value="publik">Portal Publik (Tanpa Login)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldPengguna">Pengguna Utama *</label>
+              <input type="text" class="form-input" id="fieldPengguna" required placeholder="Mahasiswa, Dosen, Tendik..." />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fieldFungsi">Fungsi Utama *</label>
+              <textarea class="form-textarea" id="fieldFungsi" required placeholder="Jelaskan fungsi dan layanan utama situs ini..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fieldNote">Catatan Verifikasi / Observasi</label>
+              <input type="text" class="form-input" id="fieldNote" placeholder="Contoh: Aktif diakses langsung, terhubung SSO, atau masih login mandiri" />
+            </div>
+
+            <div class="form-divider">Pemetaan 4 Domain Arsitektur Enterprise (Opsional)</div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldEaBisnis">Domain Bisnis (Proses Utama)</label>
+              <input type="text" class="form-input" id="fieldEaBisnis" placeholder="Proses bisnis yang didukung..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldEaData">Domain Data (Entitas / SoR)</label>
+              <input type="text" class="form-input" id="fieldEaData" placeholder="Entitas data utama yang dikelola..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldEaAplikasi">Domain Aplikasi (Status Portofolio)</label>
+              <input type="text" class="form-input" id="fieldEaAplikasi" placeholder="Dipertahankan / Konsolidasi / Integrasi..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldEaTeknologi">Domain Teknologi (Platform / Integrasi)</label>
+              <input type="text" class="form-input" id="fieldEaTeknologi" placeholder="Web App / Moodle / OIDC / API..." />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="siteFormModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Catatan Situs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: DETAIL SITUS ===== -->
+  <div class="modal-backdrop" id="siteDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailModalTitle">Detail Sistem Informasi</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="siteDetailModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer" id="detailModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: EDIT PROFIL MAHASISWA ===== -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="profileModalTitle">Identitas Mahasiswa</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="profileModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="profName">Nama Lengkap</label>
+              <input type="text" class="form-input" id="profName" placeholder="Masukkan nama Anda" required />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="profNim">NIM</label>
+              <input type="text" class="form-input" id="profNim" placeholder="Masukkan NIM Anda" required />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="profClass">Kelas / Prodi</label>
+              <input type="text" class="form-input" id="profClass" placeholder="Contoh: TI 4A / SI 4B" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="profCourse">Mata Kuliah</label>
+              <input type="text" class="form-input" id="profCourse" value="Arsitektur Integrasi Enterprise" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="profileModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PRINT REPORT CONTAINER ===== -->
+  <div id="print-report" aria-hidden="true"></div>
+
+  <!-- ===== TOASTS ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
